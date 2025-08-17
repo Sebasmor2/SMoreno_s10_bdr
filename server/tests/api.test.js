@@ -11,7 +11,6 @@ test("healthcheck", async () => {
   assert.deepEqual(res.body, { ok: true });
 });
 
-// 2) /api/pizzas devuelve un array (con o sin datos)
 test("pizzas -> array", async () => {
   const res = await request(app).get("/api/pizzas");
   assert.equal(res.status, 200);

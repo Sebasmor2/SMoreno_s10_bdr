@@ -1,4 +1,4 @@
-// server/src/index.js
+
 import express from "express";
 import cors from "cors";
 import morgan from "morgan";
@@ -12,16 +12,16 @@ app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
 
-/* ---------- Health ---------- */
+
 app.get("/api/health", (_req, res) => res.json({ ok: true }));
 
-/* ---------- Categories ---------- */
+
 app.get("/api/categories", async (_req, res) => {
   const categories = await prisma.category.findMany();
   res.json(categories);
 });
 
-/* ---------- Pizzas ---------- */
+
 app.get("/api/pizzas", async (_req, res) => {
   const pizzas = await prisma.pizza.findMany({
     include: { category: true },
@@ -79,7 +79,7 @@ app.delete("/api/pizzas/:id", async (req, res) => {
   }
 });
 
-/* ---------- Orders ---------- */
+
 app.post("/api/orders", async (req, res) => {
   try {
     const { userId, items } = req.body;
@@ -134,7 +134,7 @@ app.get("/api/orders/:id", async (req, res) => {
   }
 });
 
-/* ---------- Start only when run directly ---------- */
+
 const PORT = process.env.PORT || 4000;
 const isMain = process.argv[1] === fileURLToPath(import.meta.url);
 
