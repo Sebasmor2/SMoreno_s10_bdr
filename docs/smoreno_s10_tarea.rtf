@@ -1,0 +1,50 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Arial;}}
+\fs24
+\b Unidad 3: Aplicaciones Prácticas de Bases de Datos Relacionales – Semana 10\b0\line
+\b Evaluación Sumativa (10%) – Pizza App\b0\line
+Autor: Sebastián Moreno\line
+Fecha: 16/08/2025\line
+\line
+\b Paso 1: Definición del objetivo de la aplicación\b0\line
+La aplicación Pizza App permite gestionar el catálogo de pizzas, categorías y la creación de pedidos por parte de los usuarios. Su objetivo es integrar una base de datos relacional con una interfaz de usuario efectiva, habilitando operaciones CRUD seguras y una lógica de negocio que calcule totales y consolide pedidos con sus ítems. Los resultados esperados incluyen: administración de pizzas y categorías, visualización del catálogo, armado de carrito y registro de pedidos.\line
+\line
+\b Paso 2: Tecnologías y herramientas\b0\line
+Frontend con React + Vite para una UI rápida; Backend con Node.js + Express por su ecosistema ligero; ORM Prisma para tipado y migraciones; SQLite en desarrollo por su simplicidad y PostgreSQL en producción por confiabilidad y escalabilidad. Este stack facilita depuración local y despliegue en servicios gestionados.\line
+\line
+\b Paso 3: Diseño de la base de datos relacional\b0\line
+Modelo normalizado (3FN) con las tablas: Category(id, name), Pizza(id, name, price, is_active, category_id), User(id, name, email, role), Order(id, user_id, status, created_at) y OrderItem(id, order_id, pizza_id, qty, unitPrice). Claves foráneas: Pizza→Category, Order→User, OrderItem→Order y OrderItem→Pizza. Índices en claves foráneas para eficiencia. El estado del pedido usa un enumerado (PENDING, PAID, DELIVERED, CANCELLED).\line
+\line
+\b Paso 4: Configuración y conexión (CRUD)\b0\line
+Express expone endpoints REST: /api/categories, /api/pizzas (GET/POST/PUT/DELETE), /api/orders (POST) y /api/orders/:id (GET). Prisma maneja la conexión y consultas, utilizando transacciones para la creación de pedidos con sus ítems a fin de asegurar atomicidad. Se validan campos requeridos y se emplea serialización JSON.\line
+\line
+\b Paso 5: Interfaz de usuario\b0\line
+La UI presenta un Catálogo con listado de pizzas y botón de agregado al carrito, y un Carrito que calcula totales y permite finalizar pedidos. La navegación es simple y los componentes son reutilizables. La interacción con la API se realiza mediante fetch, y la configuración VITE_API_URL permite apuntar al backend en distintos entornos.\line
+\line
+\b Paso 6: Lógica de negocio\b0\line
+Se controla el armado del carrito, el cálculo de totales, la validación de cantidades y el registro del pedido. Los pedidos se inicializan en estado PENDING y pueden evolucionar a PAID o DELIVERED según el flujo operativo. El backend garantiza consistencia mediante una transacción que crea el pedido y sus OrderItems.\line
+\line
+\b Paso 7: Pruebas y depuración\b0\line
+Se incluye una prueba mínima de salud del API usando Node test runner y supertest. Para cubrir más casos, se sugiere añadir pruebas de creación de pizza, validación de payload inválido y creación de pedido correcto/incorrecto. Morgan facilita el registro de peticiones y la detección rápida de errores 4xx/5xx.\line
+\line
+\b Paso 8: Despliegue y hosting\b0\line
+Se sugiere desplegar el backend en Render/Railway con una base PostgreSQL gestionada. Para ello, se cambia el provider de Prisma y se ejecutan las migraciones/seed en el entorno remoto. El frontend se recomienda en Vercel/Netlify, configurando la variable VITE_API_URL. Autenticación y CORS restrictivo deben habilitarse en producción.\line
+\line
+\b Paso 9: Mantenimiento y actualizaciones\b0\line
+Se gestionan cambios de esquema mediante Prisma db push o migraciones versionadas; se sugiere versionado semántico, issues y un pequeño roadmap de mejoras (roles, auth JWT, estados de pedido avanzados, inventario y reportes).\line
+\line
+\b Paso 10: Documentación y capacitación\b0\line
+El repositorio incluye README con instrucciones de instalación, scripts de base de datos, ejecución y pruebas. Para usuarios finales, se adjunta una guía breve de uso: 1) abrir el catálogo, 2) agregar productos al carrito, 3) finalizar pedido. Para administradores: CRUD de pizzas/categorías.\line
+\line
+\b Referencias (APA)\b0\line
+Express. (s.f.). \i Documentation\i0 . https://expressjs.com/\line
+React. (s.f.). \i Documentation\i0 . https://react.dev/\line
+Prisma. (s.f.). \i Docs\i0 . https://www.prisma.io/docs\line
+PostgreSQL. (s.f.). \i Documentation\i0 . https://www.postgresql.org/docs/\line
+\line
+\b Evidencias\b0\line
+- Código fuente (frontend y backend).\line
+- Esquema Prisma y script de seed.\line
+- Prueba básica del API.\line
+- Instrucciones de despliegue.\line
+}
